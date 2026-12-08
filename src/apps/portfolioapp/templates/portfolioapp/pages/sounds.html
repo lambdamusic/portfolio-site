@@ -27,13 +27,34 @@
 
   <h1 class="sectionlabel"><b>Sounds</b> <span class="sep">/</span> music written as code</h1>
 
-  <p class="snd-lede">I make music by writing code and changing it while it plays, mostly with
-    <a href="https://extemporelang.github.io/">Extempore</a> and Ableton Live. Below are some of the
-    performances, two old albums and a few one-off tracks. New pieces go up on
-    <a href="https://livecoding.michelepasin.org/">The Musical Code</a>.</p>
+  <p class="snd-lede">I make music by writing code and changing it while it plays.</p>
+
+  {% if living %}
+  <section class="proj-section">
+    <h2 class="proj-section-title">Living Pictures <span>{{ living|length }}</span></h2>
+    <p class="snd-section-lede">Drawn places that slowly move, each with an original track. On YouTube at
+      <a href="https://www.youtube.com/@LivingPictures-tv">@LivingPictures-tv</a>;
+      how they're made is in <a href="/blog/2026/12/06/living-pictures/">this post</a>.</p>
+    <div class="snd-grid">
+      {% for p in living %}
+        <a class="snd-tile" href="{{ p.link }}">
+          <span class="snd-thumb">
+            <img src="https://i.ytimg.com/vi/{{ p.video }}/hqdefault.jpg" alt="" loading="lazy">
+            <span class="snd-play" aria-hidden="true"></span>
+          </span>
+          <span class="snd-title">{{ p.title }}</span>
+          <span class="snd-meta">{{ p.date|date:"Y" }}{% if p.short_title %} &middot; {{ p.short_title }}{% endif %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <section class="proj-section">
     <h2 class="proj-section-title">Livecoding <span>{{ pieces|length }}</span></h2>
+    <p class="snd-section-lede">Performances and studies played live, mostly with
+      <a href="https://extemporelang.github.io/">Extempore</a> and Ableton Live, each with a post on how it works.
+      New pieces go up on <a href="https://livecoding.michelepasin.org/">The Musical Code</a>.</p>
     <div class="snd-grid">
       {% for p in pieces %}
         <a class="snd-tile" href="{{ p.get_absolute_url }}">
@@ -50,6 +71,9 @@
 
   <section class="proj-section">
     <h2 class="proj-section-title">Albums <span>{{ albums|length }}</span></h2>
+    <p class="snd-section-lede">Both are on Bandcamp:
+      <a href="https://kryosproject.bandcamp.com/">Kryos Noise</a> and
+      <a href="https://lambdaman.bandcamp.com/album/rebirth-fever">Rebirth Fever</a>.</p>
     <div class="snd-grid snd-grid--albums">
       {% for p, link, cover in albums %}
         <a class="snd-tile" href="{{ link }}">
@@ -69,7 +93,7 @@
       {% for p in singles %}
         <li>
           <a href="{{ p.urlstub|lower }}">{{ p.title }}</a>
-          <span class="hub-list-meta">{{ p.date|date:"Y" }}{% if p.short_title %} &middot; {{ p.short_title }}{% endif %}</span>
+          <span class="hub-list-meta">{{ p.date|date:"Y" }}{% if p.short_title %} &middot; {{ p.short_title }}{% endif %}{% if p.video_link %} &middot; <a href="{{ p.video_link }}">&#9654; video</a>{% endif %}</span>
         </li>
       {% endfor %}
     </ul>

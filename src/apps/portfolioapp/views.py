@@ -401,6 +401,21 @@ def sounds_page(request):
 	"""
 	pieces = list(Publication.objects.filter(pubtype__pk=13).exclude(review=True)
 		.exclude(video="").order_by('-pubdate'))
+
+	# Living pictures (2026-12-08): the @LivingPictures-tv videos, one Item each
+	# (type "Living picture"). A tile links to the post with the same video if
+	# there is one, else to the item's own page; that post leaves Livecoding.
+	living = list(Item.objects.filter(atype__name="Living picture").exclude(review=True)
+		.order_by('-date'))
+	posts_by_video = {p.video: p for p in pieces}
+	for item in living:
+		item.video = youtube_id(item.embedcode1)
+		post = posts_by_video.get(item.video)
+		# relative, no trailing slash, like the singles: wget saves sounds/<stub>.html
+		item.link = post.get_absolute_url() if post else item.urlstub.lower()
+	living_videos = {item.video for item in living}
+	pieces = [p for p in pieces if p.video not in living_videos]
+
 	for pub in pieces:
 		# "Livecoding: Xanadu" -> "Xanadu": the section heading already says it
 		pub.display_title = re.sub(r"^(Livecoding|Event):\s*", "", pub.title)
@@ -410,10 +425,18 @@ def sounds_page(request):
 		(Item.objects.get(pk=7), "?k=kryos", "blog_img/Kryos-Noise-Cover.jpg"),
 		(Item.objects.get(pk=34), "?k=rebirth", ""),
 	]
-	singles = Item.objects.exclude(review=True).exclude(id__in=[7, 34]).filter(
-		atype__name__iexact="music").order_by('-date')
+	singles = list(Item.objects.exclude(review=True).exclude(id__in=[7, 34]).filter(
+		atype__name__iexact="music").order_by('-date'))
+	# a single whose track is in a living picture links to it: matched on
+	# the Bandcamp link the two items share
+	video_by_track = {u: item.link for item in living
+		for u, _ in item.all_urls() if "bandcamp.com/track/" in u}
+	for single in singles:
+		single.video_link = next((video_by_track[u] for u, _ in single.all_urls()
+			if u in video_by_track), None)
 
 	context = {
+		'living': living,
 		'pieces': pieces,
 		'albums': albums,
 		'singles': singles,
