@@ -18,7 +18,7 @@ import markdown
 from render_block import render_block_to_string
 
 from settings import STATICFILES_DIRS, BLOGS_ROOT
-from myutils.myutils import printDebug, add_lazy_loading_to_images
+from myutils.myutils import printDebug, add_lazy_loading_to_images, mermaid_fences_to_html
 
 from researchapp.models import *
 from researchapp.topics import *
@@ -280,7 +280,8 @@ def blog_detail(request, year="", month="", day="", namedetail=""):
 
 	# the toc extension gives headings ids, for the contents list in the margin
 	md = markdown.Markdown(extensions=['fenced_code', 'codehilite', 'toc'])
-	html_blog_entry = add_lazy_loading_to_images(md.convert(PURE_MARKDOWN))
+	md_source, has_mermaid = mermaid_fences_to_html(PURE_MARKDOWN)
+	html_blog_entry = add_lazy_loading_to_images(md.convert(md_source))
 
 	context = {
 		'return_item' : return_item,
@@ -289,6 +290,7 @@ def blog_detail(request, year="", month="", day="", namedetail=""):
 		'itempubdate': return_item.pubdate,
 		'blog_source_file': blog_source_file,
 		'blog_entry': html_blog_entry,
+		'has_mermaid': has_mermaid,
 		'meta_description': parse_description(blog_source_file) or meta_description(PURE_MARKDOWN, return_item.title),
 		'year': return_item.pubdate.year,
 		'all_urls': return_item.all_urls(),

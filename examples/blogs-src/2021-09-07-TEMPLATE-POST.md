@@ -115,9 +115,15 @@ Example:
 
 
 
-## Mermaid test
+## Mermaid diagrams
 
-It doesn't work via Python apparently, we may have to install https://facelessuser.github.io/pymdown-extensions/extensions/superfences/
+A ```` ```mermaid ```` block is drawn as a diagram in the browser: the post view turns it into `<pre class="mermaid">` (`mermaid_fences_to_html` in `myutils.py`) and loads mermaid.js on that page only. Since 2026-12-08.
+
+Tips:
+
+* The diagram is shrunk to the text column, so a long `flowchart LR` chain ends up with tiny labels. Over five or so steps, split it into rows: `flowchart TB` with `subgraph ... direction LR ... end` for each row, linked subgraph to subgraph (see `2026-12-06-living-pictures.md`). A subgraph's `direction` is ignored if its nodes link to nodes outside it.
+* `<br/>` in a label gives a second line; `classDef` / `class` colour the boxes.
+* RSS readers get the diagram's source text, not the picture.
 
 ```mermaid
 flowchart LR

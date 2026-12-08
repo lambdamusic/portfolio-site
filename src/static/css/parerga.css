@@ -723,6 +723,23 @@ a.project-title:hover { color: var(--accent); background: none; }
 }
 .label-warning { color: var(--accent) !important; }
 
+/* mermaid diagrams in posts (```mermaid blocks): a figure, not a code box,
+   and keep the .label rule above out of mermaid's node labels */
+pre.mermaid {
+  font-family: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: center;
+}
+pre.mermaid .label {
+  color: inherit !important;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .page-header {
   margin: calc(var(--step) * 1.5) 0 var(--step);
   padding: 0 0 .4rem;

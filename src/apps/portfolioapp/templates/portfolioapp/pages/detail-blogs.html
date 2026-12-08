@@ -154,4 +154,11 @@
     });
   })();
 </script>
+{% if has_mermaid %}
+<script type="module">
+  // diagrams written as ```mermaid blocks in the post (see mermaid_fences_to_html)
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'strict' });
+</script>
+{% endif %}
 {% endblock extra_js %}

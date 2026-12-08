@@ -23,6 +23,23 @@ def add_lazy_loading_to_images(html):
     return re.sub(r'<img ', '<img loading="lazy" ', html)
 
 
+MERMAID_FENCE = re.compile(r'^```mermaid[ \t]*\n(.*?)\n```[ \t]*$', re.DOTALL | re.MULTILINE)
+
+def mermaid_fences_to_html(md_text):
+    """Turn ```mermaid fenced blocks into <pre class="mermaid"> so codehilite
+    leaves them alone and mermaid.js can draw them in the browser.
+    Returns (markdown, found). The diagram source is HTML-escaped; mermaid
+    reads the element's text, so `<br/>` and `-->` come back as written.
+    """
+    import html
+    found = False
+    def repl(m):
+        nonlocal found
+        found = True
+        return '\n<pre class="mermaid">\n%s\n</pre>\n' % html.escape(m.group(1), quote=False)
+    return MERMAID_FENCE.sub(repl, md_text), found
+
+
 def nice_titles(s):
     """good for generating titles - for human consumption"""
     return string.capwords(s)
