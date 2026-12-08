@@ -43,6 +43,77 @@ GUIDES = [
 ]
 
 
+# Notebooks (#37), newest first. All are copies in notebooks/ in this repo, so
+# their links don't depend on repos I don't control. A tile links to GitHub's
+# view of the copy (it shows the outputs) and to Colab opening the same copy.
+# The thumbnail is static/resources/notebooks/<file without .ipynb>.jpg.
+#
+# The ones in notebooks/dimensions-api-lab/ are saved copies from the Dimensions
+# API Lab (MIT, Digital Science; see the README there): their tile also links to
+# the live page on api-lab.dimensions.ai, which Digital Science maintains.
+# tools/check-links skips external links, so check those now and then.
+REPO_NOTEBOOKS = "lambdamusic/portfolio-site/blob/master/notebooks/"
+API_LAB = "https://api-lab.dimensions.ai/cookbooks/"
+
+
+def _notebook(file, title, meta, post="", api_lab=""):
+	name = os.path.splitext(file)[0]
+	return {
+		"title": title, "meta": meta, "post": post,
+		"github": "https://github.com/" + REPO_NOTEBOOKS + file,
+		"colab": "https://colab.research.google.com/github/" + REPO_NOTEBOOKS + file,
+		"img": "resources/notebooks/" + name + ".jpg",
+		"api_lab": API_LAB + api_lab + ".html" if api_lab else "",
+	}
+
+
+NOTEBOOKS = [
+	_notebook("2026-04-latin-america-funding-dimensions-api.ipynb",
+		"Analysing research funding in Latin America",
+		"2026 · a tutorial on the Dimensions Analytics API",
+		post="/blog/2026/04/21/funding-flows-global-south-clacso/"),
+	_notebook("2026-04-latin-america-funding-dimensions-bigquery.ipynb",
+		"Latin America research funding patterns",
+		"2026 · a tutorial on Dimensions on Google BigQuery",
+		post="/blog/2026/04/21/funding-flows-global-south-clacso/"),
+	_notebook("2024-09-openalex-topics-explore.ipynb",
+		"Topics and other classifications in OpenAlex",
+		"2024 · the OpenAlex topics as a tree, for FoamTree",
+		post="/blog/2024/09/27/open-alex-topics/"),
+	_notebook("2022-06-17-conference-assistant-queries-SHARED.ipynb",
+		"Conference assistant queries",
+		"2022 · finding out about the speakers at a conference, with the Dimensions API",
+		post="/blog/2022/06/30/a-semi-automated-conference-assistant/"),
+	_notebook("dimensions-api-lab/report-content-volumes-per-year.ipynb",
+		"Report content volumes per year",
+		"2020 · how much of each Dimensions content type matches a query, year by year",
+		api_lab="10-misc/1-report-content-volumes-per-year"),
+	_notebook("dimensions-api-lab/concepts-network-graph.ipynb",
+		"Building a concepts co-occurrence network",
+		"2020 · a network of the concepts extracted from a set of publications",
+		post="/blog/2020/08/06/more-jupyter-notebooks-pyvis-and-networkx/",
+		api_lab="2-publications/Concepts-network-graph"),
+	_notebook("dimensions-api-lab/organizations-collaboration-network.ipynb",
+		"Building an organisations collaboration network diagram",
+		"2020 · who an institution publishes with, as a network",
+		post="/blog/2020/08/06/more-jupyter-notebooks-pyvis-and-networkx/",
+		api_lab="8-organizations/3-Organizations-Collaboration-Network"),
+	_notebook("dimensions-api-lab/industry-collaboration.ipynb",
+		"Identifying the industry collaborators of an academic institution",
+		"2020 · industry partners by country, from co-authored publications",
+		post="/blog/2020/01/08/calculating-industry-collaborations-via-grid/",
+		api_lab="8-organizations/2-Industry-Collaboration"),
+	_notebook("dimensions-api-lab/simple-topic-analysis.ipynb",
+		"Simple topic analysis",
+		"2019 · the concepts in a set of publications, from counts to a word cloud",
+		api_lab="2-publications/Simple-topic-analysis"),
+	_notebook("dimensions-api-lab/patents-referencing-a-research-organization.ipynb",
+		"Patents referencing a research organisation",
+		"2019 · the patents citing an institution's publications",
+		api_lab="5-patents/1-Patents-referencing-a-Research-Organization"),
+]
+
+
 def deck_thumb(pdf_url):
 	"""The thumbnail's name: the PDF's file name without .pdf."""
 	return os.path.splitext(os.path.basename(urlparse(pdf_url).path))[0]

@@ -28,7 +28,7 @@ from researchapp.pub_locations import coords_for
 
 from researchapp.management.commands.do_blogs_reindex import parse_markdown
 from . import seo
-from .resources_data import GUIDES, EXTRA_DECKS, deck_thumb
+from .resources_data import GUIDES, EXTRA_DECKS, NOTEBOOKS, deck_thumb
 from .views_seo import section_redirect
 
 APP = "portfolioapp"
@@ -448,7 +448,8 @@ def sounds_page(request):
 def resources(request):
 	"""
 	The Resources page (pages/resources.html, #22): things a reader can use
-	rather than read. Interactive guides as tiles, then talk slides as PDFs.
+	rather than read. Interactive guides as tiles, then notebooks (#37), then
+	talk slides as PDFs.
 
 	The decks are the publications with a `slides_url`, plus the few with no
 	record (resources_data.EXTRA_DECKS). A deck given at more than one event
@@ -479,6 +480,7 @@ def resources(request):
 	decks = sorted(decks + EXTRA_DECKS, key=lambda d: d["date"], reverse=True)
 	context = {
 		'guides': GUIDES,
+		'notebooks': NOTEBOOKS,
 		'decks': decks,
 	}
 	return render(request, APP + '/pages/resources.html', context)

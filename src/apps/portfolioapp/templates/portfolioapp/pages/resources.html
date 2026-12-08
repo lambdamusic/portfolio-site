@@ -8,7 +8,7 @@
 {% endcomment %}
 
 {% block metadescription %}
-  {% include "portfolioapp/components/meta-description.html" with desc="Slides from talks on ontologies, linked data and digital humanities, and interactive field guides to books, by Michele Pasin." %}
+  {% include "portfolioapp/components/meta-description.html" with desc="Slides from talks on ontologies, linked data and digital humanities, Jupyter notebooks for research analytics, and interactive field guides to books, by Michele Pasin." %}
 {% endblock metadescription %}
 
 {% block og_title %}Resources | Michele Pasin{% endblock og_title %}
@@ -22,10 +22,10 @@
 
 {% block bodycontent %}
 
-  <h1 class="sectionlabel"><b>Resources</b> <span class="sep">/</span> slides and guides</h1>
+  <h1 class="sectionlabel"><b>Resources</b> <span class="sep">/</span> guides, notebooks and slides</h1>
 
-  <p class="snd-lede">Things to use rather than read: interactive guides to books I found useful, and
-    the slides from my talks, as PDFs. Each one links to the post or paper that goes with it.
+  <p class="snd-lede">Things to use rather than read: interactive guides to books I found useful,
+    Jupyter notebooks, and the slides from my talks, as PDFs. Each one links to the post or paper that goes with it.
     The talks themselves are listed on <a href="{% url 'portfolioapp:events' %}">Events</a>.</p>
 
   <section class="proj-section">
@@ -36,6 +36,27 @@
           <a class="snd-thumb" href="{{ g.url }}"><img src="{% static g.img %}" alt="" loading="lazy"></a>
           <a class="snd-title" href="{{ g.url }}">{{ g.title }}</a>
           <span class="snd-meta">{{ g.meta }} &middot; <a href="{{ g.post }}">the post</a></span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="proj-section">
+    <h2 class="proj-section-title">Notebooks <span>{{ notebooks|length }}</span></h2>
+    <p class="snd-section-lede">Jupyter notebooks for research analytics. Read one on GitHub, or open it in Colab
+      to run it. The 2019&ndash;2020 ones come from the <a href="/projects/dimensionsapilabs/">Dimensions API Lab</a>,
+      a collection I wrote most of: these are saved copies, and each also links to its live page.</p>
+    <div class="snd-grid res-notebooks">
+      {% for n in notebooks %}
+        <div class="snd-tile">
+          <a class="snd-thumb" href="{{ n.github }}"><img src="{% static n.img %}" alt="" loading="lazy"></a>
+          <a class="snd-title" href="{{ n.github }}">{{ n.title }}</a>
+          <span class="snd-meta">{{ n.meta }}</span>
+          <span class="res-links">
+            <a href="{{ n.github }}">GitHub</a> &middot; <a href="{{ n.colab }}">open in Colab</a>
+            {% if n.post %} &middot; <a href="{{ n.post }}">the post</a>{% endif %}
+            {% if n.api_lab %} &middot; <a href="{{ n.api_lab }}">API Lab</a>{% endif %}
+          </span>
         </div>
       {% endfor %}
     </div>
