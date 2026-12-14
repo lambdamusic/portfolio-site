@@ -26,7 +26,7 @@ class LatestPubsFeed(Feed):
 	def item_description(self, item):
 		if "blog" in item.pubtype.name.lower():
 			TITLE, DATE, REVIEW, CATS, TAGS, PURE_MARKDOWN = parse_markdown(BLOGS_ROOT + item.md_file)
-			html = markdown.markdown(PURE_MARKDOWN, extensions=['fenced_code'])
+			html = markdown.markdown(PURE_MARKDOWN, extensions=['fenced_code', 'tables'])
 			# root-relative links and images only work on the site itself
 			return html.replace('src="/', f'src="{settings.SITE_URL}/').replace('href="/', f'href="{settings.SITE_URL}/')
 		else:

@@ -238,7 +238,7 @@ from myutils.myutils import add_lazy_loading_to_images
 def render_markdown(md):
 	""" Render markdown in the template """
 	try:
-		html = markdown.markdown(md, extensions=['fenced_code', 'codehilite'])
+		html = markdown.markdown(md, extensions=['fenced_code', 'codehilite', 'tables'])
 		return add_lazy_loading_to_images(html)
 	except:
 		return md

@@ -279,7 +279,7 @@ def blog_detail(request, year="", month="", day="", namedetail=""):
 	TITLE, DATE, REVIEW, CATS, TAGS, PURE_MARKDOWN = parse_markdown(blog_source_file)
 
 	# the toc extension gives headings ids, for the contents list in the margin
-	md = markdown.Markdown(extensions=['fenced_code', 'codehilite', 'toc'])
+	md = markdown.Markdown(extensions=['fenced_code', 'codehilite', 'toc', 'tables'])
 	md_source, has_mermaid = mermaid_fences_to_html(PURE_MARKDOWN)
 	html_blog_entry = add_lazy_loading_to_images(md.convert(md_source))
 
