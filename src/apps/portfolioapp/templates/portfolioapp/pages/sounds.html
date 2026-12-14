@@ -50,6 +50,26 @@
   </section>
   {% endif %}
 
+  {% if walks %}
+  <section class="proj-section">
+    <h2 class="proj-section-title">Slow walks <span>{{ walks|length }}</span></h2>
+    <p class="snd-section-lede">Real places filmed on foot, slowed down and set to an original score. On YouTube at
+      <a href="https://www.youtube.com/@senza-meta">@senza-meta</a>.</p>
+    <div class="snd-grid">
+      {% for p in walks %}
+        <a class="snd-tile" href="{{ p.link }}">
+          <span class="snd-thumb">
+            <img src="https://i.ytimg.com/vi/{{ p.video }}/hqdefault.jpg" alt="" loading="lazy">
+            <span class="snd-play" aria-hidden="true"></span>
+          </span>
+          <span class="snd-title">{{ p.title }}</span>
+          <span class="snd-meta">{{ p.date|date:"Y" }}{% if p.short_title %} &middot; {{ p.short_title }}{% endif %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   <section class="proj-section">
     <h2 class="proj-section-title">Livecoding <span>{{ pieces|length }}</span></h2>
     <p class="snd-section-lede">Performances and studies played live, mostly with

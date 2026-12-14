@@ -416,6 +416,14 @@ def sounds_page(request):
 	living_videos = {item.video for item in living}
 	pieces = [p for p in pieces if p.video not in living_videos]
 
+	# Slow walks (2026-12-14, #38): real footage of a place with an original
+	# score, on @senza-meta. One Item each (type "Slow walk"), tile -> item page.
+	walks = list(Item.objects.filter(atype__name="Slow walk").exclude(review=True)
+		.order_by('-date'))
+	for item in walks:
+		item.video = youtube_id(item.embedcode1)
+		item.link = item.urlstub.lower()
+
 	for pub in pieces:
 		# "Livecoding: Xanadu" -> "Xanadu": the section heading already says it
 		pub.display_title = re.sub(r"^(Livecoding|Event):\s*", "", pub.title)
@@ -437,6 +445,7 @@ def sounds_page(request):
 
 	context = {
 		'living': living,
+		'walks': walks,
 		'pieces': pieces,
 		'albums': albums,
 		'singles': singles,
