@@ -127,6 +127,33 @@ blockquote,
 }
 blockquote p:last-child { margin-bottom: 0; }
 
+/* Markdown tables in posts (python-markdown `tables`, 2026-12-14): plain
+   rules, no stripes; scrolls sideways on a narrow screen instead of
+   pushing the column out */
+.post-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0 0 var(--step);
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.post-body th,
+.post-body td {
+  padding: .45rem .9rem .45rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.post-body th {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom: 2px solid var(--rule-hard);
+}
+.post-body th:last-child,
+.post-body td:last-child { padding-right: 0; }
+
 code, kbd, samp {
   font-family: var(--mono);
   font-size: .9em;
